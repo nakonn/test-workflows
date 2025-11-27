@@ -1,0 +1,29 @@
+name: Integration
+
+on: [push, pull_request, workflow_dispatch]
+
+# on:
+#   push:
+#     branches: ["main"]
+#   pull_request:
+#     branches: ["main"]
+#   workflow_dispatch:
+#   workflow_run:
+#     workflows: ["CI"]
+#     types:
+#       - completed
+
+# concurrency:
+#   group: ${{ github.ref }}
+#   cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Integration steps
+      shell: bash
+      run: |
+        echo "Running Integration steps"
